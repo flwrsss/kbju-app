@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7f5">
+  <meta name="description" content="Личный офлайн-дневник питания и учёта калорий и КБЖУ.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Дневник питания</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-route="diary"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V9m0 3C6 12 5 7 5 5c5 0 8 2 7 7Zm0 3c0-5 3-8 7-8 0 4-1 8-7 8Z"/></svg></span><span>Мой рацион<small>дневник питания</small></span></a>
+      <nav class="nav-list" aria-label="Разделы приложения">
+        <button data-route="diary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M9 20v-6h6v6"/></svg> Сегодня</button>
+        <button data-route="foods"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8m4-8v8m-2-8v18M17 3v18m0-18c2 2 3 5 3 8h-3"/></svg> Мои продукты</button>
+        <button data-route="history"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg> Календарь</button>
+        <button data-route="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11m5 9V5m6 15v-7m5 7V3"/><path d="M2 20h20"/></svg> Статистика</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Данные хранятся только на этом устройстве</span></div>
+      <div id="side-profile" class="side-profile"></div>
+      <button class="sidebar-settings" data-route="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z"/></svg> Настройки</button>
+    </aside>
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-heading"><h1 id="page-title">Мой рацион</h1><p id="today-label"></p></div>
+        <div class="top-actions"><button class="profile-button" id="profile-button" aria-label="Управление профилями"></button><button class="icon-button top-settings" data-route="settings" aria-label="Настройки"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l-2-.7a6 6 0 0 0-.8-1.4l.5-2-2.7-1.5-1.5 1.5a6 6 0 0 0-1.7 0L9.3 4.9 6.6 6.4l.5 2a6 6 0 0 0-.8 1.4l-2 .7v3l2 .7a6 6 0 0 0 .8 1.4l-.5 2 2.7 1.5 1.5-1.5a6 6 0 0 0 1.7 0l1.5 1.5 2.7-1.5-.5-2a6 6 0 0 0 .8-1.4z"/></svg></button></div>
+      </header>
+      <main id="content" tabindex="-1"></main>
+    </div>
+  </div>
+  <nav class="bottom-nav" aria-label="Основная навигация">
+    <button data-route="diary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M9 20v-6h6v6"/></svg><span>Сегодня</span></button>
+    <button data-route="history"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg><span>Дневник</span></button>
+    <button data-route="foods"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8m4-8v8m-2-8v18M17 3v18m0-18c2 2 3 5 3 8h-3"/></svg><span>Продукты</span></button>
+    <button data-route="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l-2-.7a6 6 0 0 0-.8-1.4l.5-2-2.7-1.5-1.5 1.5a6 6 0 0 0-1.7 0L9.3 4.9 6.6 6.4l.5 2a6 6 0 0 0-.8 1.4l-2 .7v3l2 .7a6 6 0 0 0 .8 1.4l-.5 2 2.7 1.5 1.5-1.5a6 6 0 0 0 1.7 0l1.5 1.5 2.7-1.5-.5-2a6 6 0 0 0 .8-1.4z"/></svg><span>Ещё</span></button>
+  </nav>
+  <dialog id="dialog"></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span class="toast-message"></span></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

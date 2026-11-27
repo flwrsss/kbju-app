@@ -1,0 +1,14 @@
+{
+  "name": "Мой рацион — дневник питания",
+  "short_name": "Мой рацион",
+  "description": "Офлайн-дневник питания и учёта КБЖУ",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7f5",
+  "theme_color": "#f5f7f5",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
